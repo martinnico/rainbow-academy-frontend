@@ -142,6 +142,8 @@ export const api = {
       }),
     getActivity: (id: number) =>
       request<ActivityResponseDTO>(`/api/activities/${id}`),
+    deleteActivity: (id: number) =>
+      request<void>(`/api/activities/${id}`, { method: "DELETE" }),
   },
   subscriptions: {
     getStudentSubscriptions: (studentId: number) =>
@@ -227,6 +229,7 @@ export const {
   completeLesson,
 } = lessons;
 export const { createActivity, updateActivity, getActivity } = activities;
+export const { deleteActivity } = activities;
 export const { getStudentSubscriptions, createSubscription } = subscriptions;
 export const {
   getEbooks,
